@@ -1,0 +1,49 @@
+** start of main.py **
+
+def arithmetic_arranger(problems, show_answers=False):
+    if len(problems) > 5:
+        return 'Error: Too many problems.'
+
+    arranged_problems = ["", "", "", ""]
+
+    for problem in problems:
+        operation = problem.split()
+
+        # التحقق من العلامة
+        if operation[1] not in ("+", "-"):
+            return "Error: Operator must be '+' or '-'."
+
+        # التحقق من طول الأرقام
+        if len(operation[0]) > 4 or len(operation[2]) > 4:
+            return 'Error: Numbers cannot be more than four digits.'
+
+        # التحقق من أن الأرقام كلها digits
+        if not (operation[0].isdigit() and operation[2].isdigit()):
+            return 'Error: Numbers must only contain digits.'
+
+        width = max(len(operation[0]), len(operation[2])) + 2
+
+        L1 = f"{operation[0]:>{width}}"
+        L2 = f"{operation[1]}{operation[2]:>{width-1}}"
+        D = "-" * width
+        ans = str(eval(problem)).rjust(width)
+
+        if arranged_problems[0]:
+            arranged_problems[0] += "    "
+            arranged_problems[1] += "    "
+            arranged_problems[2] += "    "
+            arranged_problems[3] += "    "
+
+        arranged_problems[0] += L1
+        arranged_problems[1] += L2
+        arranged_problems[2] += D
+        arranged_problems[3] += ans
+
+    if show_answers:
+        return f"{arranged_problems[0]}\n{arranged_problems[1]}\n{arranged_problems[2]}\n{arranged_problems[3]}"
+    else:
+        return f"{arranged_problems[0]}\n{arranged_problems[1]}\n{arranged_problems[2]}"
+
+
+** end of main.py **
+
